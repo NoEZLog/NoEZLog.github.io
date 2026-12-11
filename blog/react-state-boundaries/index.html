@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React 状态管理的取舍：从 useState 到外部 store | No_EZ_Log</title>
+<meta name="description" content="不是所有状态都需要全局管理。先判断状态的生命周期和读取范围，再决定放在组件、上下文还是 store 里。">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/">No_EZ_Log<small>吉林大学计算机专业学生的技术博客</small></a>
+<a class="navlink" href="/">首页</a><a class="navlink active" href="/blog/">博客</a><a class="navlink" href="/projects/">项目</a><a class="navlink" href="/about/">关于我</a><a class="navlink" href="/search/">搜索</a>
+</div></header>
+<main><div class="wrap">
+<article class="article"><h1>React 状态管理的取舍：从 useState 到外部 store</h1><p class="meta">2026-11-12 · 前端 · 约 7 分钟 · <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">状态管理</span></p><p class="tagline">不是所有状态都需要全局管理。先判断状态的生命周期和读取范围，再决定放在组件、上下文还是 store 里。</p><nav class="toc"><h3>目录</h3><ul><li><a href="#先分清三类状态">先分清三类状态</a></li><li><a href="#一个受控输入的最小例子">一个受控输入的最小例子</a></li><li><a href="#什么时候需要外部-store">什么时候需要外部 store</a></li></ul></nav><p>写页面时最容易出现的动作是「先加一个全局状态」。但状态放在哪里，取决于它被谁读、活多久、变化频率多高。把这三个问题想清楚，大部分复杂度会自然消失。</p>
+<h2 id="先分清三类状态">先分清三类状态</h2>
+<ul><li>局部状态：只影响当前组件，例如输入框内容、展开收起、临时筛选条件。</li><li>共享状态：同一棵子树里多个组件需要读，例如主题、当前用户、购物车。</li><li>服务端状态：来自接口、需要缓存与重新验证，例如文章列表、订单详情。</li></ul>
+<p>局部状态优先留在组件内。共享状态优先用组合和 props 传递，只有在层级过深或跨路由时才考虑上下文。服务端状态最好不要手写全局 store，交给带缓存能力的查询层更合适。</p>
+<h2 id="一个受控输入的最小例子">一个受控输入的最小例子</h2>
+<p class="meta">SearchBox.tsx</p><pre><code class="language-tsx">function SearchBox({ onSearch }: { onSearch: (q: string) =&gt; void }) {
+  const [value, setValue] = useState("");
+
+  return (
+    &lt;form
+      onSubmit={(event) =&gt; {
+        event.preventDefault();
+        onSearch(value.trim());
+      }}
+    &gt;
+      &lt;label htmlFor="q"&gt;搜索文章&lt;/label&gt;
+      &lt;input
+        id="q"
+        value={value}
+        onChange={(event) =&gt; setValue(event.target.value)}
+        placeholder="输入标题或关键词"
+      /&gt;
+      &lt;button type="submit"&gt;搜索&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+<h2 id="什么时候需要外部-store">什么时候需要外部 store</h2>
+<p>当多个互不相邻的页面区域都要读写同一份数据，并且更新需要保持一致性时，外部 store 才有意义。比如跨路由的草稿、播放状态或复杂筛选条件。仅仅为了少传两层 props 就引入 store，通常得不偿失。</p>
+<ul><li>状态只在单个页面内使用：留在页面组件。</li><li>同一功能区块共享：提到最近的公共父组件。</li><li>跨路由且变化频繁：考虑轻量 store，并按字段订阅。</li><li>来自接口的数据：使用查询缓存，避免重复请求和手动同步。</li></ul>
+<blockquote>状态管理的目标不是集中，而是让每一份状态只有一个可信来源。</blockquote></article><nav class="pager"><a href="/blog/lru-cache-with-list-and-map/">← 上一篇：从零实现一个 LRU 缓存：链表与哈希表的配合</a><a href="/blog/minimal-go-rpc/">下一篇：用 Go 写一个最小可用的 RPC 框架 →</a></nav><section class="comments"><h2>留言</h2><p class="note">留言目前只保存在你自己的浏览器本地（localStorage），仅你自己能看到；接入数据库后才会对所有访客可见。</p><div id="comment-list"></div><form id="comment-form" data-slug="react-state-boundaries"><p><input id="comment-name" type="text" placeholder="昵称（可选）" style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px"></p><p><textarea id="comment-text" placeholder="写点什么……" required></textarea></p><button type="submit">发表留言</button></form></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>No_EZ_Log — 吉林大学计算机科学与技术学院计算机专业学生的个人技术博客，记录算法、前端、后端与人工智能的学习过程，整理项目作品与技术思考。</p>
+<p><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a> · <a href="/robots.txt">robots</a></p>
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
