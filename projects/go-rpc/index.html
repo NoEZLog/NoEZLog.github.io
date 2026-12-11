@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轻量级 RPC 框架｜No_EZ_Log 项目作品 | No_EZ_Log</title>
+<meta name="description" content="用 Go 实现一个基于 TCP 与 JSON 的最小 RPC 框架，包含长度前缀协议、方法注册与调用分发。">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/">No_EZ_Log<small>吉林大学计算机专业学生的技术博客</small></a>
+<a class="navlink" href="/">首页</a><a class="navlink" href="/blog/">博客</a><a class="navlink active" href="/projects/">项目</a><a class="navlink" href="/about/">关于我</a><a class="navlink" href="/search/">搜索</a>
+</div></header>
+<main><div class="wrap">
+<article class="article"><div class="placeholder">项目配图（占位）</div><h1>轻量级 RPC 框架</h1><p class="meta"><span class="tag">Go</span><span class="tag">RPC</span><span class="tag">网络编程</span></p><p class="tagline">用 Go 实现一个基于 TCP 与 JSON 的最小 RPC 框架，包含长度前缀协议、方法注册与调用分发。</p><p>用 Go 实现一个基于 TCP 与 JSON 的最小 RPC 框架。目标是让远程调用看起来像本地函数调用：请求长什么样、怎么编码、服务端怎么找到方法、错误怎么返回，四个问题都有明确答案。</p>
+<h2 id="协议与分发">协议与分发</h2>
+<p>每条消息用 JSON 编解码，前面加四字节长度前缀，解决 TCP 粘包问题。服务端维护一张注册表，键由服务名和方法名拼成，值是处理函数；连接建立后循环读取请求，查表、执行、写回响应，错误用稳定的错误码返回，不直接暴露内部堆栈。</p>
+<h2 id="边界">边界</h2>
+<ul><li>没有长度前缀时，两次小请求可能被合并成一次读取。</li><li>并发处理连接时注册表只读，不需要额外加锁。</li><li>客户端要设置超时和重试上限，否则网络异常会一直挂住。</li></ul><p>相关文章：<a href="/blog/minimal-go-rpc/">用 Go 写一个最小可用的 RPC 框架</a></p><p><a href="/projects/">← 返回项目列表</a></p></article>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>No_EZ_Log — 吉林大学计算机科学与技术学院计算机专业学生的个人技术博客，记录算法、前端、后端与人工智能的学习过程，整理项目作品与技术思考。</p>
+<p><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a> · <a href="/robots.txt">robots</a></p>
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
