@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer 注意力机制：一次手写推导 | No_EZ_Log</title>
+<meta name="description" content="从缩放点积注意力到多头机制，用一段可以运行的 PyTorch 代码把公式落回张量形状。">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/">No_EZ_Log<small>吉林大学计算机专业学生的技术博客</small></a>
+<a class="navlink" href="/">首页</a><a class="navlink active" href="/blog/">博客</a><a class="navlink" href="/projects/">项目</a><a class="navlink" href="/about/">关于我</a><a class="navlink" href="/search/">搜索</a>
+</div></header>
+<main><div class="wrap">
+<article class="article"><h1>Transformer 注意力机制：一次手写推导</h1><p class="meta">2026-10-08 · 人工智能 · 约 8 分钟 · <span class="tag">Transformer</span><span class="tag">PyTorch</span><span class="tag">深度学习</span></p><p class="tagline">从缩放点积注意力到多头机制，用一段可以运行的 PyTorch 代码把公式落回张量形状。</p><nav class="toc"><h3>目录</h3><ul><li><a href="#从点积到注意力权重">从点积到注意力权重</a></li><li><a href="#多头到底在做什么">多头到底在做什么</a></li></ul></nav><p>注意力机制常被一句话概括为「让模型关注相关位置」。真正写代码时，容易卡住的是张量形状：query、key、value 分别是什么维度，为什么要除以根号 d，多头之间怎么拼接。</p>
+<h2 id="从点积到注意力权重">从点积到注意力权重</h2>
+<p>对输入序列的每个位置，生成 query、key、value 三个向量。query 与所有 key 做点积得到打分，除以 sqrt(d) 防止数值过大，再经过 softmax 变成权重，最后对 value 加权求和。</p>
+<p class="meta">attention.py</p><pre><code class="language-python">class Attention(nn.Module):
+    def __init__(self, dim, heads):
+        super().__init__()
+        assert dim % heads == 0
+        self.dim = dim
+        self.heads = heads
+        self.qkv = nn.Linear(dim, dim * 3)
+        self.out = nn.Linear(dim, dim)
+
+    def forward(self, x):
+        b, n, _ = x.shape
+        q, k, v = self.qkv(x).chunk(3, dim=-1)
+
+        q = q.view(b, n, self.heads, -1).transpose(1, 2)
+        k = k.view(b, n, self.heads, -1).transpose(1, 2)
+        v = v.view(b, n, self.heads, -1).transpose(1, 2)
+
+        scores = q @ k.transpose(-2, -1) / math.sqrt(q.size(-1))
+        weights = torch.softmax(scores, dim=-1)
+        context = weights @ v
+
+        context = context.transpose(1, 2).reshape(b, n, self.dim)
+        return self.out(context)</code></pre>
+<h2 id="多头到底在做什么">多头到底在做什么</h2>
+<p>把向量切成多个头，相当于让模型在多个子空间里分别计算相关性。每个头的维度更小，计算量相近，但可以同时捕捉不同的依赖关系。最后把各头的结果拼接并做一次线性变换，融合成统一表示。</p>
+<ul><li>输入形状为 (batch, seq_len, dim)，注意力不改变这个形状。</li><li>缩放因子使用每个头的维度，而不是总维度。</li><li>softmax 在最后一维做归一化，保证每个 query 的权重之和为 1。</li><li>mask 要在 softmax 之前加上负无穷，而不是之后置零。</li></ul>
+<blockquote>公式只是压缩过的描述，张量形状才是实现时的坐标系。</blockquote></article><nav class="pager"><a href="/blog/minimal-go-rpc/">← 上一篇：用 Go 写一个最小可用的 RPC 框架</a><a href="/blog/campus-market-retrospective/">下一篇：课程项目复盘：校园二手交易平台的技术取舍 →</a></nav><section class="comments"><h2>留言</h2><p class="note">留言目前只保存在你自己的浏览器本地（localStorage），仅你自己能看到；接入数据库后才会对所有访客可见。</p><div id="comment-list"></div><form id="comment-form" data-slug="attention-by-hand"><p><input id="comment-name" type="text" placeholder="昵称（可选）" style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px"></p><p><textarea id="comment-text" placeholder="写点什么……" required></textarea></p><button type="submit">发表留言</button></form></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>No_EZ_Log — 吉林大学计算机科学与技术学院计算机专业学生的个人技术博客，记录算法、前端、后端与人工智能的学习过程，整理项目作品与技术思考。</p>
+<p><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a> · <a href="/robots.txt">robots</a></p>
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
