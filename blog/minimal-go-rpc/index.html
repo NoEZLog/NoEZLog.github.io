@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Go 写一个最小可用的 RPC 框架 | No_EZ_Log</title>
+<meta name="description" content="从协议帧、编解码到方法注册，拆开 RPC 的黑盒，理解一次远程调用到底经过了什么。">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/">No_EZ_Log<small>吉林大学计算机专业学生的技术博客</small></a>
+<a class="navlink" href="/">首页</a><a class="navlink active" href="/blog/">博客</a><a class="navlink" href="/projects/">项目</a><a class="navlink" href="/about/">关于我</a><a class="navlink" href="/search/">搜索</a>
+</div></header>
+<main><div class="wrap">
+<article class="article"><h1>用 Go 写一个最小可用的 RPC 框架</h1><p class="meta">2026-10-30 · 后端 · 约 8 分钟 · <span class="tag">Go</span><span class="tag">RPC</span><span class="tag">网络编程</span></p><p class="tagline">从协议帧、编解码到方法注册，拆开 RPC 的黑盒，理解一次远程调用到底经过了什么。</p><nav class="toc"><h3>目录</h3><ul><li><a href="#先定一个简单的帧格式">先定一个简单的帧格式</a></li><li><a href="#方法注册与调用分发">方法注册与调用分发</a></li><li><a href="#踩过的坑">踩过的坑</a></li></ul></nav><p>RPC 的目标是让远程调用看起来像本地函数调用。要拆开它，只需要回答四个问题：请求长什么样、怎么编码、服务端怎么找到方法、错误怎么返回。</p>
+<h2 id="先定一个简单的帧格式">先定一个简单的帧格式</h2>
+<p>为了不引入复杂依赖，我用 JSON 作为编解码格式，每条消息前面加四字节长度，解决 TCP 粘包问题。协议本身可以替换，边界清晰的帧格式才是重点。</p>
+<p class="meta">protocol.go</p><pre><code class="language-go">type Request struct {
+	Service string
+	Method  string
+	Args    []byte
+}
+
+type Response struct {
+	Code int
+	Body []byte
+}
+
+func readFrame(r io.Reader) ([]byte, error) {
+	var size uint32
+	if err := binary.Read(r, binary.BigEndian, &amp;size); err != nil {
+		return nil, err
+	}
+	if size &gt; 8&lt;&lt;20 {
+		return nil, fmt.Errorf("frame too large: %d", size)
+	}
+	buf := make([]byte, size)
+	_, err := io.ReadFull(r, buf)
+	return buf, err
+}</code></pre>
+<h2 id="方法注册与调用分发">方法注册与调用分发</h2>
+<p>服务端维护一张注册表，键由服务名和方法名拼成，值是处理函数。连接建立后循环读取请求，查表、执行、写回响应。业务代码不需要知道网络细节，只关心参数和返回值。</p>
+<p class="meta">server.go</p><pre><code class="language-go">func (s *Server) serve(conn net.Conn) {
+	defer conn.Close()
+
+	for {
+		payload, err := readFrame(conn)
+		if err != nil {
+			return
+		}
+
+		var req Request
+		if err := json.Unmarshal(payload, &amp;req); err != nil {
+			_ = writeFrame(conn, Response{Code: 400})
+			continue
+		}
+
+		handler, ok := s.registry[req.Service+"."+req.Method]
+		if !ok {
+			_ = writeFrame(conn, Response{Code: 404})
+			continue
+		}
+
+		body, err := handler(req.Args)
+		if err != nil {
+			_ = writeFrame(conn, Response{Code: 500, Body: []byte(err.Error())})
+			continue
+		}
+		_ = writeFrame(conn, Response{Code: 200, Body: body})
+	}
+}</code></pre>
+<h2 id="踩过的坑">踩过的坑</h2>
+<ul><li>没有长度前缀时，两次小请求可能被合并成一次读取。</li><li>并发处理连接时，注册表只读，不需要额外加锁；如果支持动态注册才需要。</li><li>客户端要设置超时和重试上限，否则网络异常会一直挂住。</li><li>错误信息不要直接暴露内部堆栈，返回稳定的错误码更利于调用方处理。</li></ul>
+<blockquote>框架的价值不是隐藏网络，而是把网络的不确定性收敛到少数几个明确的位置。</blockquote></article><nav class="pager"><a href="/blog/react-state-boundaries/">← 上一篇：React 状态管理的取舍：从 useState 到外部 store</a><a href="/blog/attention-by-hand/">下一篇：Transformer 注意力机制：一次手写推导 →</a></nav><section class="comments"><h2>留言</h2><p class="note">留言目前只保存在你自己的浏览器本地（localStorage），仅你自己能看到；接入数据库后才会对所有访客可见。</p><div id="comment-list"></div><form id="comment-form" data-slug="minimal-go-rpc"><p><input id="comment-name" type="text" placeholder="昵称（可选）" style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px"></p><p><textarea id="comment-text" placeholder="写点什么……" required></textarea></p><button type="submit">发表留言</button></form></section>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>No_EZ_Log — 吉林大学计算机科学与技术学院计算机专业学生的个人技术博客，记录算法、前端、后端与人工智能的学习过程，整理项目作品与技术思考。</p>
+<p><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a> · <a href="/robots.txt">robots</a></p>
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
