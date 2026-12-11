@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校园二手交易平台｜No_EZ_Log 项目作品 | No_EZ_Log</title>
+<meta name="description" content="面向校内闲置物品的发布与检索平台，把发布、筛选和线下联系串成一条完整路径。">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="brand" href="/">No_EZ_Log<small>吉林大学计算机专业学生的技术博客</small></a>
+<a class="navlink" href="/">首页</a><a class="navlink" href="/blog/">博客</a><a class="navlink active" href="/projects/">项目</a><a class="navlink" href="/about/">关于我</a><a class="navlink" href="/search/">搜索</a>
+</div></header>
+<main><div class="wrap">
+<article class="article"><div class="placeholder">项目配图（占位）</div><h1>校园二手交易平台</h1><p class="meta"><span class="tag">全栈</span><span class="tag">数据库</span></p><p class="tagline">面向校内闲置物品的发布与检索平台，把发布、筛选和线下联系串成一条完整路径。</p><p>面向校内闲置物品的发布与检索平台。同学发布闲置物品，其他同学按条件查找，谈好后线下联系交接。课程周期只有六周，范围先于功能：聊天、在线支付和信用评分都被砍掉，只保留发布物品、按条件查找、联系卖家三个核心动作。</p>
+<h2 id="数据模型">数据模型</h2>
+<p>物品状态用枚举而不是布尔值：可售、已预订、已完成，方便后续扩展。图片单独存表，不与物品字段混在一起，避免一行记录过宽。所有查询都从物品表出发，避免为列表页做多表联查。</p>
+<h2 id="做对与做错的">做对与做错的</h2>
+<ul><li>做对：先约定接口字段与错误码，前后端并行开发时少了很多返工。</li><li>做对：列表页只返回卡片需要的字段，详情页再请求完整数据。</li><li>做错：早期没有统一分页参数，导致几个列表实现各自处理页码。</li><li>做错：把筛选条件拼进字符串查询，后来改成参数化查询才堵住隐患。</li></ul>
+<blockquote>项目复盘最有价值的部分，不是功能列表，而是下一次可以提前避开的坑。</blockquote><p>相关文章：<a href="/blog/campus-market-retrospective/">课程项目复盘：校园二手交易平台的技术取舍</a></p><p><a href="/projects/">← 返回项目列表</a></p></article>
+</div></main>
+<footer class="site"><div class="wrap">
+<p>No_EZ_Log — 吉林大学计算机科学与技术学院计算机专业学生的个人技术博客，记录算法、前端、后端与人工智能的学习过程，整理项目作品与技术思考。</p>
+<p><a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">sitemap</a> · <a href="/robots.txt">robots</a></p>
+</div></footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
