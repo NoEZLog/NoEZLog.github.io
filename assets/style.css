@@ -59,3 +59,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;p
 .comment .meta{margin-bottom:4px}
 .note{font-size:13px;color:var(--muted)}
 @media (max-width:640px){.hero h1{font-size:28px}.article h1{font-size:25px}body{font-size:15px}.nav{gap:14px}}
+
+figure.evidence{margin:14px 0}
+figure.evidence img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figure.evidence figcaption{color:var(--muted);font-size:13px;margin-top:6px}
