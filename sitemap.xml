@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://noezlog.cv/</loc></url>
-  <url><loc>https://noezlog.cv/blog/</loc></url>
-  <url><loc>https://noezlog.cv/about/</loc></url>
-  <url><loc>https://noezlog.cv/search/</loc></url>
-  <url><loc>https://noezlog.cv/projects/</loc></url>
-  <url><loc>https://noezlog.cv/blog/lru-cache-with-list-and-map/</loc></url>
-  <url><loc>https://noezlog.cv/blog/react-state-boundaries/</loc></url>
-  <url><loc>https://noezlog.cv/blog/minimal-go-rpc/</loc></url>
-  <url><loc>https://noezlog.cv/blog/attention-by-hand/</loc></url>
-  <url><loc>https://noezlog.cv/blog/campus-market-retrospective/</loc></url>
-  <url><loc>https://noezlog.cv/projects/campus-market/</loc></url>
-  <url><loc>https://noezlog.cv/projects/go-rpc/</loc></url>
-  <url><loc>https://noezlog.cv/projects/course-knowledge-graph/</loc></url>
-  <url><loc>https://noezlog.cv/projects/algorithm-notes/</loc></url>
+  <url><loc>https://noezlog.xyz/</loc></url>
+  <url><loc>https://noezlog.xyz/subjects/</loc></url>
+  <url><loc>https://noezlog.xyz/subjects/computer-organization/</loc></url>
+  <url><loc>https://noezlog.xyz/subjects/data-structures/</loc></url>
+  <url><loc>https://noezlog.xyz/subjects/discrete-math-2/</loc></url>
+  <url><loc>https://noezlog.xyz/subjects/calculus-3/</loc></url>
+  <url><loc>https://noezlog.xyz/subjects/marxism/</loc></url>
+  <url><loc>https://noezlog.xyz/about/</loc></url>
+  <url><loc>https://noezlog.xyz/search/</loc></url>
 </urlset>

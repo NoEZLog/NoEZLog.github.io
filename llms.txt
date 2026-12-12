@@ -1,18 +1,11 @@
 # No_EZ_Log
 
-> 吉林大学计算机科学与技术学院计算机专业学生的个人技术博客，记录算法、前端、后端与人工智能的学习过程，整理项目作品与技术思考。
+> No_EZ_Log：存放吉林大学各科考试的信息差，打破信息牢笼。科目包括计算机组成原理、数据结构、离散数学II、高等数学III、马克思主义基本原理。
 
-- [No_EZ_Log｜计算机专业学生的技术博客](/) — 吉林大学计算机科学与技术学院计算机专业学生的个人技术博客，记录算法、前端、后端与人工智能的学习过程，整理项目作品与技术思考。
-- [全部文章｜No_EZ_Log](/blog) — 按算法、前端、后端、人工智能与工程实践分类浏览 No_EZ_Log 的技术笔记，支持标签筛选与时间排序。
-- [从零实现一个 LRU 缓存：链表与哈希表的配合｜No_EZ_Log](/blog/lru-cache-with-list-and-map) — 用双向链表维护访问顺序，用哈希表定位节点，把 get 和 put 都压到 O(1)。
-- [React 状态管理的取舍：从 useState 到外部 store｜No_EZ_Log](/blog/react-state-boundaries) — 不是所有状态都需要全局管理。先判断状态的生命周期和读取范围，再决定放在组件、上下文还是 store 里。
-- [用 Go 写一个最小可用的 RPC 框架｜No_EZ_Log](/blog/minimal-go-rpc) — 从协议帧、编解码到方法注册，拆开 RPC 的黑盒，理解一次远程调用到底经过了什么。
-- [Transformer 注意力机制：一次手写推导｜No_EZ_Log](/blog/attention-by-hand) — 从缩放点积注意力到多头机制，用一段可以运行的 PyTorch 代码把公式落回张量形状。
-- [课程项目复盘：校园二手交易平台的技术取舍｜No_EZ_Log](/blog/campus-market-retrospective) — 一个小型全栈项目里，真正花时间的不是页面，而是身份、数据一致性和部署边界。
-- [项目作品｜No_EZ_Log](/projects) — 浏览 No_EZ_Log 的课程项目、个人项目与学习工具，了解每个项目的技术栈、实现思路与关键取舍。
-- [校园二手交易平台｜No_EZ_Log 项目作品](/projects/campus-market) — 面向校内闲置物品的发布与检索平台，把发布、筛选和线下联系串成一条完整路径。
-- [轻量级 RPC 框架｜No_EZ_Log 项目作品](/projects/go-rpc) — 用 Go 实现一个基于 TCP 与 JSON 的最小 RPC 框架，包含长度前缀协议、方法注册与调用分发。
-- [课程知识图谱整理工具｜No_EZ_Log 项目作品](/projects/course-knowledge-graph) — 把课程大纲中的概念、先修关系与资料整理成可查询的图谱，用于复习时快速定位知识缺口。
-- [算法笔记与题解整理｜No_EZ_Log 项目作品](/projects/algorithm-notes) — 按专题整理的算法学习笔记，包含思路、复杂度、易错点与可复用代码模板。
-- [关于我｜No_EZ_Log](/about) — 了解 No_EZ_Log 作者的教育背景、技能栈与学习方向：吉林大学计算机科学与技术学院计算机专业学生，关注算法、前端工程、后端与机器学习基础。
-- [搜索文章｜No_EZ_Log](/search) — 输入标题或正文关键词，实时搜索 No_EZ_Log 的技术文章，结果会高亮命中片段。
+## 科目
+
+- [计算机组成原理](https://noezlog.xyz/subjects/computer-organization/): 考试信息差整理中，稍后更新。
+- [数据结构](https://noezlog.xyz/subjects/data-structures/): 考试信息差整理中，稍后更新。
+- [离散数学II](https://noezlog.xyz/subjects/discrete-math-2/): 考试信息差整理中，稍后更新。
+- [高等数学III](https://noezlog.xyz/subjects/calculus-3/): 考试信息差整理中，稍后更新。
+- [马克思主义基本原理](https://noezlog.xyz/subjects/marxism/): 考试信息差整理中，稍后更新。
