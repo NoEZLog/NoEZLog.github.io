@@ -15,7 +15,25 @@
 <main><div class="wrap">
 <article class="article"><h1>计算机组成原理</h1>
 <p class="meta">科目 · 考试信息差</p>
-<div class="placeholder">信息整理中，稍后更新。</div>
+
+<h2>一、I/O 要看中断和 DMA，总线了解一下即可</h2>
+<p>王喆班的“整体考试范围”，最后没有印象讲过。但已知王喆说过 I/O 需要看中断和 DMA。</p>
+<blockquote>总线了解一下即可，io今年被放到考试范围内，主要看我们课上讲的中断和dma部分。</blockquote>
+<figure class="evidence"><img src="images/io-dma-scope.png" alt="DMA 与整体考试范围原文截图"><figcaption>原文：DMA 主要完成外设与主存之间的成块高速数据交换；这一章大家也要看，等课程快结束时，再和大家说整体考试范围。</figcaption></figure>
+<figure class="evidence"><img src="images/io-original-words.png" alt="I/O 考试范围原话截图"><figcaption>原话截图。</figcaption></figure>
+
+<h2>二、讲过不恢复余数法</h2>
+<p>注意区分图中除法器的组成和刚说的运算规则。对于不恢复余数法，控制器不仅要决定写入和移位，还要知道下一步是做加法还是减法。</p>
+<figure class="evidence"><img src="images/non-restoring-division.png" alt="不恢复余数法原文截图"><figcaption>原文截图。</figcaption></figure>
+
+<h2>三、快速乘法器说的是出于兴趣看，但复习资料里有题</h2>
+<p>王喆声称快速乘法器出于兴趣看，但出现在复习资料的简答第27题和综合设计第8题。复习资料为《计算机组成原理复习资料-2026计组课程团队（校订版）》。</p>
+<figure class="evidence"><img src="images/fast-multiplier.png" alt="快速乘法器原文截图"><figcaption>原文：乘法先看到这里，更快速的乘法器可以自己回去看看；逐步计算的过程比较多，有兴趣的同学可以继续看更快的乘法器、除法器是怎样构造的。</figcaption></figure>
+
+<h2>四、流水线按最慢的一段定周期，纸上谈兵只保证工作量接近一致</h2>
+<p>按照王喆一贯的精神，我们在纸上谈兵的时候不必要考虑现实生活中的硬件如何运作，只需抽象地保证“工作量”（时间）接近一致。</p>
+<figure class="evidence"><img src="images/pipeline-five-stages.png" alt="五级流水线原文截图"><figcaption>原文：既然知道各段的时间，就要按其中最慢的一段来定流水线的时钟周期；五级流水线各级理想地平衡、指令又足够多的时候，加速比可以接近 5；分成五段，是为了让每级的工作量比较接近。</figcaption></figure>
+
 <p><a href="/subjects/">← 返回科目列表</a></p>
 </article>
 </div></main>
