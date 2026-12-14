@@ -18,27 +18,42 @@
 
 <blockquote>吉林大学王喆精神，是计算机组成原理考试的根本遵循。学深悟透王喆精神，按王喆精神作答，是每一位考生取得优异成绩的必由之路。</blockquote>
 
-<h2>一、I/O 要看中断和 DMA，总线了解一下即可</h2>
+<h2>一、I/O 要看中断和 DMA，总线了解一下即可；复习资料是历年考题</h2>
 <p>王喆班的“整体考试范围”，最后没有印象讲过。但已知王喆说过 I/O 需要看中断和 DMA。</p>
 <blockquote>总线了解一下即可，io今年被放到考试范围内，主要看我们课上讲的中断和dma部分。</blockquote>
 <figure class="evidence"><img src="images/io-dma-scope.png" alt="DMA 与整体考试范围原文截图"><figcaption>原文：DMA 主要完成外设与主存之间的成块高速数据交换；这一章大家也要看，等课程快结束时，再和大家说整体考试范围。</figcaption></figure>
 <figure class="evidence"><img src="images/io-original-words.png" alt="I/O 考试范围原话截图"><figcaption>原话截图。来源：QQ邮箱。</figcaption></figure>
+<p>复习资料里没有第七章 I/O，是因为那份资料收录的是历年考题，不代表今年不考 I/O。王喆邮件答疑（12月5日）：</p>
+<blockquote>那个复习资料是历年的考题</blockquote>
+<figure class="evidence"><img src="images/review-materials-past-papers.png" alt="复习资料是历年考题邮件截图"><figcaption>邮件答疑截图，邮箱地址已遮盖。来源：群聊存档。</figcaption></figure>
 
-<h2>二、讲过不恢复余数法</h2>
+<h2>二、乘除法器：讲过不恢复余数法，知道整合的工作原理就行，快速乘法器没讲</h2>
 <p>注意区分图中除法器的组成和刚说的运算规则。对于不恢复余数法，控制器不仅要决定写入和移位，还要知道下一步是做加法还是减法。</p>
 <figure class="evidence"><img src="images/non-restoring-division.png" alt="不恢复余数法原文截图"><figcaption>原文截图。</figcaption></figure>
-
-<h2>三、快速乘法器说的是出于兴趣看，但复习资料里有题</h2>
-<p>王喆声称快速乘法器出于兴趣看，但出现在复习资料的简答第27题和综合设计第8题。复习资料为《计算机组成原理复习资料-2026计组课程团队（校订版）》。</p>
+<p>复习题第27题和第8题问的乘法器，要掌握到什么程度？王喆邮件答疑（12月14日）：</p>
+<blockquote>知道乘除法器整合到一起那个工作原理就行</blockquote>
+<figure class="evidence"><img src="images/mul-div-integrated.png" alt="乘除法器整合工作原理邮件截图"><figcaption>邮件答疑截图。来源：群聊存档。</figcaption></figure>
+<p>快速乘法器说的是出于兴趣看，但出现在复习资料的简答第27题和综合设计第8题。复习资料为《计算机组成原理复习资料-2026计组课程团队（校订版）》。它不是课上讲的优化后的乘法器，王喆邮件答疑（12月14日）：</p>
+<blockquote>不是，是后面的，我们这次课没有讲</blockquote>
 <figure class="evidence"><img src="images/fast-multiplier.png" alt="快速乘法器原文截图"><figcaption>原文：乘法先看到这里，更快速的乘法器可以自己回去看看；逐步计算的过程比较多，有兴趣的同学可以继续看更快的乘法器、除法器是怎样构造的。</figcaption></figure>
+<figure class="evidence"><img src="images/fast-multiplier-not-taught.png" alt="快速乘法器没讲邮件截图"><figcaption>邮件答疑截图。来源：群聊存档。</figcaption></figure>
 
-<h2>四、流水线按最慢的一段定周期，纸上谈兵只保证工作量接近一致</h2>
+<h2>三、流水线按最慢的一段定周期，分支判断提前到 ID 段是优化</h2>
 <p>按照王喆一贯的精神，我们在纸上谈兵的时候不必要考虑现实生活中的硬件如何运作，只需抽象地保证“工作量”（时间）接近一致。</p>
 <figure class="evidence"><img src="images/pipeline-five-stages.png" alt="五级流水线原文截图"><figcaption>原文：既然知道各段的时间，就要按其中最慢的一段来定流水线的时钟周期；五级流水线各级理想地平衡、指令又足够多的时候，加速比可以接近 5；分成五段，是为了让每级的工作量比较接近。</figcaption></figure>
+<p>书上分支判断 ID 段和 EX 段都写了，到底在哪个段？王喆邮件答疑（12月9日）：</p>
+<blockquote>两种情况不一样，在ID阶段是优化了流水线，提前到ID阶段。是改进技术之一。</blockquote>
+<figure class="evidence"><img src="images/branch-id-stage.png" alt="分支判断提前到ID段邮件截图"><figcaption>邮件答疑截图，邮箱地址已遮盖。来源：群聊存档。</figcaption></figure>
 
-<h2>五、Cache 缺失率没具体说是什么的，按照王喆精神那就是全局缺失率</h2>
+<h2>四、Cache 与 CPI：缺失率没具体说的就是全局缺失率，取指令都要访存一次</h2>
 <p>没具体说是什么的，按照王喆精神那就是全局缺失率。</p>
 <blockquote>① 现在增加二级 Cache，访问时间 5 ns，全局缺失率 0.5%。算 AMAT 时，一级缺失才要付二级访问的代价，只有两级都缺失才要付 100 ns 的主存代价。题中一级缺失率 2.5% 和全局缺失率 0.5%，各自乘谁，要看清楚。<br>② 算 CPI 也是一样，题目给我们的却是时间，要除以时钟周期才能变成周期数。对这台机器用 0.2 ns 来换算。比较增加二级 Cache 前后的性能时，这里用到两个 CPI，13.5 和 4.125。</blockquote>
+<p>题目给访存指令占比和 Cache 缺失率、算平均 CPI 时，取指算不算？王喆邮件答疑（12月14日）：</p>
+<blockquote>考试题目中会给出明确的说明，按照书上的结构，所有取指令都要访存一次</blockquote>
+<figure class="evidence"><img src="images/cpi-fetch-visit.png" alt="取指令都要访存一次邮件截图"><figcaption>邮件答疑截图。来源：群聊存档。</figcaption></figure>
+<p>按书上的结构要有指令存储器（12月14日邮件回复节选）：</p>
+<blockquote>对，按照我们书上讲的结构要有指令存储器</blockquote>
+<figure class="evidence"><img src="images/instruction-memory.png" alt="要有指令存储器邮件截图"><figcaption>邮件回复节选截图。来源：群聊存档。</figcaption></figure>
 
 <p><a href="/subjects/">← 返回科目列表</a></p>
 </article>
