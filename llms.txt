@@ -1,6 +1,6 @@
 # No_EZ_Log
 
-> No_EZ_Log：存放吉林大学各科考试的信息差，打破信息牢笼。科目包括计算机组成原理、数据结构、离散数学II、高等数学III、马克思主义基本原理。
+> No_EZ_Log：存放吉林大学各科考试的信息差，打破信息牢笼。科目包括计算机组成原理、数据结构、离散数学II、高等数学III、马克思主义基本原理、数学建模。
 
 ## 科目
 
@@ -9,3 +9,4 @@
 - [离散数学II](https://noezlog.xyz/subjects/discrete-math-2/): 考试信息差整理中，稍后更新。
 - [高等数学III](https://noezlog.xyz/subjects/calculus-3/): 考试信息差整理中，稍后更新。
 - [马克思主义基本原理](https://noezlog.xyz/subjects/marxism/): 考试信息差整理中，稍后更新。
+- [数学建模](https://noezlog.xyz/subjects/mathematical-modeling/): 数学建模（双语）2学分，计算机学院张禹老师授课，期末开卷。
